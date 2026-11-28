@@ -9,8 +9,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=Gothic+A1:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
-  <script type="module" crossorigin src="./assets/index-Bn_SX4me.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CX7WGEI4.css">
+  <script type="module" crossorigin src="./assets/index-Cf3fFhgI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DO-Sx_J5.css">
 </head>
 <body>
 <canvas id="c" aria-label="게임 화면"></canvas>
@@ -53,22 +53,25 @@
   </div>
 </div>
 
-<div class="ov" id="start">
-  <div class="card">
-    <div class="eyebrow">스피릿브링어 · 등불지기의 이야기</div>
-    <h1>끝나지 않는 밤,<br><em>정령</em>을 데려오세요</h1>
-    <p>해가 뜨지 않는 세계입니다. 정령을 때려 약하게 만들고, 빛의 고리가 가장 작아질 때 등불병을 던져 담으세요. 살아서 나오면 정령은 은신처에서 함께 살며 더 깊은 곳으로 갈 힘이 되어 줍니다.</p>
-    <dl class="keys" id="keys">
-      <dt>WASD</dt><dd>이동</dd>
-      <dt>좌클릭</dt><dd>공격 (세 번째 타격이 강해요)</dd>
-      <dt>우클릭 · Q</dt><dd>누르고 조준, 떼면 등불병 던지기</dd>
-      <dt>Space</dt><dd>구르기 (아슬아슬하게 피하면 완벽 회피)</dd>
-      <dt>E</dt><dd>줍기</dd>
-      <dt>Tab</dt><dd>가방</dd>
-    </dl>
-    <button class="btn pri" id="go" type="button">은신처로</button>
+<div class="ov title" id="start">
+  <div class="tglow" aria-hidden="true"></div>
+  <div class="tlogo">
+    <div class="eyebrow">등불지기의 이야기</div>
+    <h1>스피릿<em>브링어</em></h1>
+    <p>끝나지 않는 밤, 정령을 데려오세요</p>
   </div>
+  <button class="tpress" id="go" type="button">화면을 눌러 시작</button>
+  <dl class="keys" id="keys" hidden>
+    <dt>WASD</dt><dd>이동</dd>
+    <dt>좌클릭</dt><dd>공격 (세 번째 타격이 강해요)</dd>
+    <dt>우클릭 · Q</dt><dd>누르고 조준, 떼면 등불병 던지기</dd>
+    <dt>Space</dt><dd>구르기 (아슬아슬하게 피하면 완벽 회피)</dd>
+    <dt>E</dt><dd>줍기</dd>
+    <dt>Tab</dt><dd>가방</dd>
+    <dt>Enter</dt><dd>채팅 (함께 하기 중)</dd>
+  </dl>
 </div>
+<div id="rotate" aria-live="polite"><div class="rphone" aria-hidden="true"></div><p>기기를 <b>가로로</b> 돌려 주세요</p><small>스피릿브링어는 가로 화면에서 플레이해요</small></div>
 
 <div class="ov" id="end" hidden>
   <div class="card">
