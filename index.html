@@ -148,12 +148,12 @@ const WT={
  dagger:{n:'단검',dmg:7,reach:30,su:.03,ac:.06,re:.08,combo:4,nodes:[
   {id:'d1',n:'그림자 대시',d:'구르기로 적을 통과하면 베고 지나감',lv:1},
   {id:'d2',n:'연타 가속',d:'연속으로 맞힐수록 빨라짐 (최대 5단)',lv:2},
-  {id:'d3',n:'투척 숙련',d:'던진 단검이 더 세고, 맞히면 손으로 돌아옴',lv:2},
+  {id:'d3',n:'투척 숙련',d:'던진 단검이 더 세고, 박히지 않고 손으로 돌아옴',lv:2},
   {id:'d4',n:'급소 찌르기',d:'20% 확률로 피해 2배',lv:3},
   {id:'d5',n:'벽 박차기 베기',d:'벽에 붙어 공격: 벽을 차고 돌진하며 벰',lv:4}]},
  axe:{n:'도끼',dmg:16,reach:50,su:.12,ac:.1,re:.28,combo:2,nodes:[
   {id:'a1',n:'회전 베기',d:'W+공격: 몸을 돌려 주위를 크게 벰',lv:1},
-  {id:'a2',n:'부메랑 도끼',d:'던진 도끼가 돌아옴 (가는 길·오는 길 모두 벰)',lv:2},
+  {id:'a2',n:'부메랑 도끼',d:'던진 도끼가 박히지 않고 돌아옴 (오는 길은 피해 60%)',lv:2},
   {id:'a3',n:'내려찍기',d:'공중에서 S+공격: 아래로 찍어 내림',lv:3},
   {id:'a4',n:'연속 찍기',d:'콤보가 3타로 늘어남',lv:3},
   {id:'a5',n:'무게 실은 날',d:'도끼 피해 +30%',lv:4}]},
@@ -250,7 +250,7 @@ const ROOMS=[
    rect(12,11,7,1,'=');rect(22,8,6,1,'=');rect(31,11,7,1,'=');rect(44,9,5,1,'=');rect(52,12,2,2);
    R.ents.push({k:'S',c:3,r:13},{k:'e',c:20,r:13,t:'sword',q:1},{k:'e',c:34,r:10,t:'spear',q:0},{k:'e',c:48,r:13,t:'axe',q:1},{k:'e',c:58,r:13,t:'dagger',q:1},{k:'E',c:63,r:12});
    R.spawns.push({c:27,r:13},{c:45,r:13});
-   R.hints=[[0,'적을 4마리 쓰러뜨리면 문이 열려요. 균열 틈에서 적이 계속 나와요.'],[18,'무기는 쓸수록 닳아요. 부서지는 마지막 한 방은 아주 세요.'],[24,'I 로 지금 든 무기를 던져요. 던진 무기는 다시 주워요.'],[30,'칸이 차 있으면 E 로 바꿔 들기. Q 로 무기 바꾸기.'],[40,'맞힌 직후 Q 로 바꾸면 "연계": 다음 공격이 강해져요.']]}),
+   R.hints=[[0,'적을 4마리 쓰러뜨리면 문이 열려요. 균열 틈에서 적이 계속 나와요.'],[18,'무기는 쓸수록 닳아요. 부서지는 마지막 한 방은 아주 세요.'],[24,'I 로 무기를 던져요. 맞은 적에게 박히면, 그 적을 쓰러뜨려야 돌려받아요.'],[30,'칸이 차 있으면 E 로 바꿔 들기. Q 로 무기 바꾸기.'],[40,'맞힌 직후 Q 로 바꾸면 "연계": 다음 공격이 강해져요.']]}),
  ()=>room(72,({rect,pit,set,R})=>{R.name='톱날 회랑';R.need=3;R.pool=['dagger','spear','axe','bow'];
    pit(10,4);pit(24,6);rect(23,12,8,1,'=');pit(46,5);rect(45,11,7,1,'=');rect(36,11,2,3);
    set(27,9,'o');set(41,13,'o');set(57,10,'o');rect(55,12,5,1,'=');
@@ -358,8 +358,8 @@ function fireArrows(A){const w=curW();if(!w||w.t!=='bow')return;w.dur--;let dmg=
   if(A.kind==='spread')for(const a of [-.2,0,.2])shot(a);else if(A.kind==='dshot'){shot(.75);shot(.45)}else shot(0);
   sfx(final?200:760,.08,'triangle',.05,.5);
   if(final){burst(x,y,QUAL[w.q].c,20,260);say(P.x+9,P.y-20,'활 부서짐! 마지막 화살','#ffc24b',true);P.slots[P.cur]=null;ST.broke++;autoCur()}}
-function throwW(){const w=curW();if(!w||P.atk||P.roll>0)return;const i=P.cur;P.slots[i]=null;autoCur();
-  const D=WT[w.t],heavy=w.t==='hammer'||w.t==='axe';let dmg=D.dmg*QUAL[w.q].m*1.6;if(w.t==='dagger')dmg*=has('dagger','d3')?2.4:1.6;if(w.t==='bow')dmg=6;
+function throwW(){const w=curW();if(!w||P.atk||P.roll>0||P.throwCd>0)return;P.throwCd=.9;P.lock=Math.max(P.lock,.14);P.vx*=.3;const i=P.cur;P.slots[i]=null;autoCur();
+  const D=WT[w.t],heavy=w.t==='hammer'||w.t==='axe';let dmg=D.dmg*QUAL[w.q].m*(heavy?1.2:1);if(w.t==='dagger')dmg*=has('dagger','d3')?2.2:1.5;if(w.t==='bow')dmg=6;
   const ret=(w.t==='axe'&&has('axe','a2'))||(w.t==='dagger'&&has('dagger','d3'));
   projs.push({k:'thrown',from:'p',t:w.t,w,slot:i,x:P.x+9+P.face*10,y:P.y+14,vx:P.face*(w.t==='dagger'?820:heavy?560:640),vy:w.t==='dagger'?-30:heavy?-90:-70,g:w.t==='dagger'?150:700,dmg,hit:new Set(),life:3,ret,back:false,spin:0});
   P.lastHitT=9;say(P.x+9,P.y-10,`${D.n} 던지기`,'#fff');sfx(260,.12,'triangle',.05,.5)}
@@ -374,16 +374,16 @@ function updProjs(){for(const q of projs){if(q.dead)continue;q.life-=DT;q.spin+=
     if(q.back&&q.life<=0){dropProj(q,P.x+9,P.y);continue}
     const box=[q.x-7,q.y-7,14,14];
     if(q.from==='p'){for(const e of enemies){if(e.dead||q.hit.has(e)||!ov(box,[e.x,e.y,e.w,e.h]))continue;q.hit.add(e);let dmg=q.dmg,final=false;
-        if(q.k==='thrown'){q.w.dur-=2;if(q.w.dur<=0){final=true;dmg*=2.2}}
-        hurtE(e,dmg,Math.sign(q.vx||1)*(q.k==='thrown'?260:120),-140,q.t==='hammer'?.6:.25);gainXP(q.t,q.k==='thrown'?5:3,P.x,P.y);P.lastHitT=0;
+        if(q.k==='thrown'){if(q.back)dmg*=.6;q.w.dur-=Math.max(3,Math.ceil(q.w.max*.15));if(q.w.dur<=0){final=true;dmg*=2.2}}
+        hurtE(e,dmg,Math.sign(q.vx||1)*(q.k==='thrown'?260:120),-140,q.t==='hammer'?.6:.25);gainXP(q.t,3,P.x,P.y);P.lastHitT=0;
         hitstop=Math.max(hitstop,final||q.big?.12:.04);slashes.push({x:e.x+11,y:e.y+15,a:rnd()*3,l:.18,c:final||q.big?'#ffc24b':'#fff'});sfx(220,.08,'square',.05,.5);
         if(final){burst(e.x+11,e.y+15,QUAL[q.w.q].c,24,300);say(e.x+11,e.y-24,`${WT[q.t].n} 부서짐! 마지막 일격`,'#ffc24b',true);ST.broke++;q.dead=true;break}
-        if(q.k==='thrown'){if(q.ret){if(!q.back){q.back=true;q.hit=new Set([e])}}else{dropProj(q,e.x+11,e.y);break}}
+        if(q.k==='thrown'){if(q.ret){if(!q.back){q.back=true;q.hit=new Set([e])}}else{if(!e.dead){(e.stuck=e.stuck||[]).push(q.w);say(e.x+11,e.y-30,'박힘! 쓰러뜨리면 돌려받아요','#ffc24b');q.dead=true}else dropProj(q,e.x+11,e.y);break}}
         else if(q.pierce-->0){}else{q.dead=true;break}}}
     else if(!P.dead&&ov(box,[P.x,P.y,P.w,P.h])){if(P.iT>0){if(P.roll>0&&!q.dodged){q.dodged=true;say(P.x+9,P.y-12,'회피!','#6ff0ff');gainXP(curT(),6,P.x,P.y)}}else{q.dead=true;hurtP(q)}}}
   projs=projs.filter(q=>!q.dead)}
 function hurtE(e,dmg,kx,ky,stag=.22){if(e.dead)return;e.hp-=dmg;e.stag=stag;if(stag>.9)say(e.x+11,e.y-18,'기절','#ffc24b');e.vx=kx;e.vy=ky;e.st='rec';e.stT=.3;say(e.x+11,e.y-4,Math.round(dmg),'#fff');burst(e.x+11,e.y+14,'#b49cff',6,160);if(e.hp<=0)killE(e)}
-function killE(e){e.dead=true;kills++;ST.kills++;if(e.elite){R.eliteDead=true;banner=`정예 ${e.name} 격파!`;bannerT=2.4;items.push({x:e.x+14,y:e.y+10,vy:-380,vx:80,w:mkW(R.pool[Math.floor(rnd()*R.pool.length)],1),bob:0});sfx(330,.5,'triangle',.07,2)}burst(e.x+11,e.y+15,'#7b62ff',22,260);burst(e.x+11,e.y+15,'#ff3d8b',10,200);
+function killE(e){e.dead=true;kills++;ST.kills++;for(const w of e.stuck||[])items.push({x:e.x+11,y:e.y+6,vy:-300,vx:(rnd()-.5)*160,w,bob:0});if(e.elite){R.eliteDead=true;banner=`정예 ${e.name} 격파!`;bannerT=2.4;items.push({x:e.x+14,y:e.y+10,vy:-380,vx:80,w:mkW(R.pool[Math.floor(rnd()*R.pool.length)],1),bob:0});sfx(330,.5,'triangle',.07,2)}burst(e.x+11,e.y+15,'#7b62ff',22,260);burst(e.x+11,e.y+15,'#ff3d8b',10,200);
   items.push({x:e.x+11,y:e.y+10,vy:-320,vx:(rnd()-.5)*120,w:mkW(e.t,e.q),bob:0});gainXP(curT(),10,P.x,P.y);
   const bw=P.slots.find(w=>w&&w.t==='bow'&&w.dur<w.max);if(bw&&rnd()<.5){bw.dur=Math.min(bw.max,bw.dur+3);say(e.x+11,e.y-24,'화살 +3','#6ff0ff')}
   if(R.need&&kills===R.need){banner=R.door.core?'균열 핵이 드러났다!':'문이 열렸다';bannerT=2;sfx(520,.3,'triangle',.06,1.5)}}
@@ -400,7 +400,7 @@ function die(){if(P.dead)return;P.dead=true;P.deadT=.45;ST.deaths++;rec.died=tru
 function respawn(){const s=P.safe;P=mkP();startRec();P.iT=1}
 function updP(){if(P.dead){P.deadT-=DT;if(P.deadT<=0)respawn();return}
   const ix=(K.R?1:0)-(K.L?1:0);
-  for(const k of ['coy','buf','lock','rollCd','iT','comboT','atkBuf','dropT','streakT','chain','wallCoy'])P[k]=Math.max(0,P[k]-DT);P.lastHitT+=DT;if(P.streakT<=0)P.streak=0;
+  for(const k of ['coy','buf','lock','rollCd','iT','comboT','atkBuf','dropT','streakT','chain','wallCoy','throwCd'])P[k]=Math.max(0,(P[k]||0)-DT);for(const k of [])P[k]=Math.max(0,P[k]-DT);P.lastHitT+=DT;if(P.streakT<=0)P.streak=0;
   if(PR.roll&&P.rollCd<=0&&!P.atk){P.roll=.3;P.rollCd=.5;P.iT=Math.max(P.iT,.26);P.face=ix||P.face;P.vx=P.face*430;P.rollHit=new Set();sfx(300,.08,'triangle',.04,.5)}
   if(P.roll>0){P.roll-=DT;P.rollEnd=0;if(has('dagger','d1')&&curT()==='dagger')for(const e of enemies)if(!e.dead&&!P.rollHit.has(e)&&ov([P.x,P.y,P.w,P.h],[e.x,e.y,e.w,e.h])){P.rollHit.add(e);P.atk=null;hurtE(e,8*(curW()?QUAL[curW().q].m:1),P.face*60,-80);gainXP('dagger',3,P.x,P.y);if(curW()){curW().dur--;if(curW().dur<=0){P.slots[P.cur]=null;ST.broke++;say(P.x+9,P.y-20,'단검 부서짐','#ffc24b');autoCur()}}}}else P.rollEnd+=DT;
   if(PR.atk)P.atkBuf=.18;
@@ -543,6 +543,7 @@ function drawE(e){if(e.dead)return;const D=ED[e.t],x=e.x-cam,y=e.y,es=e.elite?1.
   if(warn){cx.fillStyle='#ff3355';cx.font='400 18px "Black Han Sans"';cx.textAlign='center';cx.fillText('!',x+11,y-12);
     if(e.t==='bow'){cx.save();cx.strokeStyle='#ff3355';cx.globalAlpha=.35+.5*(1-e.stT/D.wind);cx.setLineDash([8,6]);cx.lineWidth=2;cx.beginPath();cx.moveTo(x+11,y+12);cx.lineTo(x+11+e.face*D.range,y+12);cx.stroke();cx.restore()}else{
     cx.save();cx.globalAlpha=.18+.25*(1-e.stT/D.wind);cx.fillStyle='#ff3355';const b=e.t==='dagger'?[e.face>0?x+e.w:x-D.range,y+2,D.range,26]:[e.face>0?x+e.w:x-D.range,y+4,D.range,24];cx.fillRect(...b);cx.restore()}}
+  for(let i=0;i<(e.stuck||[]).length;i++){const w=e.stuck[i];drawWeapon(w.t,w.q,x+e.w/2-6+i*6,y+8+i*5,-2.3+i*.4,.8)}
   if(e.elite){cx.textAlign='center';cx.fillStyle='#ffc24b';cx.font='700 12px "Gothic A1"';cx.fillText(e.name,x+e.w/2,y-22);cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(x-12,y-16,52,5);cx.fillStyle='#ffc24b';cx.fillRect(x-12,y-16,52*Math.max(0,e.hp/e.max),5)}
   else if(e.hp<e.max){cx.fillStyle='rgba(0,0,0,.5)';cx.fillRect(x-1,y-8,24,4);cx.fillStyle='#ff3d8b';cx.fillRect(x-1,y-8,24*Math.max(0,e.hp/e.max),4)}}
 function drawItems(){for(const it of items){const x=it.x-cam,y=it.y+Math.sin(it.bob)*2;cx.save();cx.globalAlpha=.35+.2*Math.sin(time*4);cx.fillStyle=QUAL[it.w.q].c;cx.beginPath();cx.ellipse(x,y+10,16,4,0,0,6.283);cx.fill();cx.restore();
