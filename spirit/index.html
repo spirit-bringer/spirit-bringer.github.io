@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17142b">
+<link rel="manifest" href="manifest.webmanifest">
+<title>스피릿브링어</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@700;800&family=Gothic+A1:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap">
+  <script type="module" crossorigin src="./assets/index-C0MZZyGi.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Yq33gVS2.css">
+</head>
+<body>
+<canvas id="c" aria-label="게임 화면"></canvas>
+
+<div class="hud" id="hudTL" hidden>
+  <div class="hp" aria-label="체력"><i id="hpbar" style="width:100%"></i></div>
+  <div class="row"><div class="lan" id="lans" aria-label="남은 등불병"></div><span class="mono">기름 <span id="oil">6:00</span></span></div>
+  <div id="compRow" hidden><span id="compName"></span><div class="hp comp"><i id="compbar" style="width:100%"></i></div></div>
+</div>
+<div class="hud" id="hudTC" hidden><div id="obj"></div>
+  <div id="bossBar" hidden><div class="bn"><b id="bossName">이끼산</b><span id="bossSub">숲의 심장</span></div><div class="hp"><i id="bossHp" style="width:100%"></i></div><div class="seals" id="seals"></div></div>
+</div>
+<div class="hud" id="hudTR" hidden><button class="chip" id="fsBtn" type="button" hidden>전체 화면</button><button class="chip" id="bagBtn" type="button">가방 <b id="bagN">0/24</b></button></div>
+<div id="toast" aria-live="polite"></div>
+
+<div id="bagPanel" hidden>
+  <h3>가방 <small id="bagVal">0G</small></h3>
+  <div class="grid" id="grid"></div>
+  <div class="bagact" id="bagAct"></div>
+</div>
+
+<div id="chat" hidden><div id="chatLog" aria-live="polite"></div><form id="chatForm" autocomplete="off"><input id="chatIn" maxlength="60" placeholder="Enter 눌러 채팅" enterkeyhint="send"></form></div>
+<div id="touch" hidden>
+  <div id="stick"><div id="knob"></div></div>
+  <button class="tb" id="bAtk" type="button">공격</button>
+  <button class="tb" id="bLan" type="button">등불</button>
+  <button class="tb" id="bRoll" type="button">구르기</button>
+  <button class="tb" id="bUse" type="button" hidden>줍기</button>
+</div>
+
+<div id="home" hidden></div>
+<div id="ending" class="ending" hidden></div>
+
+<div class="ov" id="pick" hidden>
+  <div class="card">
+    <div class="eyebrow" id="pickEye">배치</div>
+    <h1 id="pickTitle" style="font-size:1.5rem"></h1>
+    <div class="plist" id="plist"></div>
+    <button class="btn" id="pickClose" type="button">닫기</button>
+  </div>
+</div>
+
+<div class="ov title" id="start">
+  <div class="tglow" aria-hidden="true"></div>
+  <div class="tlogo">
+    <div class="eyebrow">등불지기의 이야기</div>
+    <h1>스피릿<em>브링어</em></h1>
+    <p>끝나지 않는 밤, 정령을 데려오세요</p>
+  </div>
+  <button class="tpress" id="go" type="button">화면을 눌러 시작</button>
+  <dl class="keys" id="keys" hidden>
+    <dt>WASD</dt><dd>이동</dd>
+    <dt>좌클릭</dt><dd>공격 (세 번째 타격이 강해요)</dd>
+    <dt>우클릭 · Q</dt><dd>누르고 조준, 떼면 등불병 던지기</dd>
+    <dt>Space</dt><dd>구르기 (아슬아슬하게 피하면 완벽 회피)</dd>
+    <dt>E</dt><dd>줍기</dd>
+    <dt>Tab</dt><dd>가방</dd>
+    <dt>Enter</dt><dd>채팅 (함께 하기 중)</dd>
+  </dl>
+</div>
+<div id="rotate" aria-live="polite"><div class="rphone" aria-hidden="true"></div><p>기기를 <b>가로로</b> 돌려 주세요</p><small>스피릿브링어는 가로 화면에서 플레이해요</small></div>
+
+<div class="ov" id="end" hidden>
+  <div class="card">
+    <div class="eyebrow" id="endEye">결과</div>
+    <h1 id="endTitle"></h1>
+    <p id="endText"></p>
+    <div class="res" id="endRes"></div>
+    <button class="btn pri" id="toHome" type="button">은신처로 돌아가기</button>
+  </div>
+</div>
+</body>
+</html>
